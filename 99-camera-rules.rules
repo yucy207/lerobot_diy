@@ -1,0 +1,20 @@
+# 摄像头udev规则 - 为 robopanoptes_small 配置生成
+# 使用方法：sudo cp 99-camera-rules.rules /etc/udev/rules.d/
+# 然后运行：sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# 根据 robopanoptes_small 配置中的摄像头映射：
+# head: pci-0000:0e:00.0
+# module8_f: pci-0000:0c:00.0  
+# module8_b: pci-0000:0d:00.0
+# module7_f: pci-0000:0a:00.0
+# module7_b: pci-0000:0b:00.0
+# module1_f: pci-0000:08:00.0
+# module1_b: pci-0000:09:00.0
+
+KERNEL=="video*", SUBSYSTEM=="video4linux", ATTRS{idVendor}=="090c", ATTRS{idProduct}=="037c", ENV{ID_PATH}=="*pci-0000:07:00.0-*", ATTR{index}=="0", SYMLINK+="camera_head"
+KERNEL=="video*", SUBSYSTEM=="video4linux", ATTRS{idVendor}=="090c", ATTRS{idProduct}=="037c", ENV{ID_PATH}=="*pci-0000:0c:00.0-*", ATTR{index}=="0", SYMLINK+="camera_module8_f"
+KERNEL=="video*", SUBSYSTEM=="video4linux", ATTRS{idVendor}=="090c", ATTRS{idProduct}=="037c", ENV{ID_PATH}=="*pci-0000:0d:00.0-*", ATTR{index}=="0", SYMLINK+="camera_module8_b"
+KERNEL=="video*", SUBSYSTEM=="video4linux", ATTRS{idVendor}=="090c", ATTRS{idProduct}=="037c", ENV{ID_PATH}=="*pci-0000:0a:00.0-*", ATTR{index}=="0", SYMLINK+="camera_module7_f"
+KERNEL=="video*", SUBSYSTEM=="video4linux", ATTRS{idVendor}=="090c", ATTRS{idProduct}=="037c", ENV{ID_PATH}=="*pci-0000:0b:00.0-*", ATTR{index}=="0", SYMLINK+="camera_module7_b"
+KERNEL=="video*", SUBSYSTEM=="video4linux", ATTRS{idVendor}=="090c", ATTRS{idProduct}=="037c", ENV{ID_PATH}=="*pci-0000:08:00.0-*", ATTR{index}=="0", SYMLINK+="camera_module1_f"
+KERNEL=="video*", SUBSYSTEM=="video4linux", ATTRS{idVendor}=="090c", ATTRS{idProduct}=="037c", ENV{ID_PATH}=="*pci-0000:09:00.0-*", ATTR{index}=="0", SYMLINK+="camera_module1_b"
